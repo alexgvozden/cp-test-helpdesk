@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+# Runs the Solid Queue supervisor for the background worker container.
+require_relative "../config/environment"
+
+attempts = 0
+begin
+  ActiveRecord::Base.connection.execute("SELECT 1 FROM solid_queue_jobs LIMIT 1")
+rescue ActiveRecord::StatementInvalid, ActiveRecord::NoDatabaseError, ActiveRecord::ConnectionNotEstablished
+  attempts += 1
+  if attempts < 30
+    sleep 2
+    retry
+  end
+end
+
+require "solid_queue/cli"
+SolidQueue::Cli.start([ "--mode", "async" ])

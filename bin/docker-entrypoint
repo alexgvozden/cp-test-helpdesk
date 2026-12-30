@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+# The worker container starts directly and waits for the schema itself.
+case "$1" in
+  /app/worker|*worker*) exec "$@" ;;
+esac
+
+cd /app
+bundle exec rails db:prepare
+bundle exec rails db:seed
+exec "$@"

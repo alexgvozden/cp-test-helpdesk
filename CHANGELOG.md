@@ -1,0 +1,13 @@
+# Changelog
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-31
+
+### Added
+
+- Customer sign-in, request list, new request with up to four pictures or PDFs, conversation, reply and reopen.
+- Team overview, request queue with filters and full-text search, request page with internal notes, assignment, status, saved answers, customer pages and outbox.
+- Public searchable help articles.
+- Solid Queue worker: picture previews, answer mails recorded in the outbox, hourly late marking after two working days.
+- Docker image, start-up migrations and seeding, GitHub Actions workflow and sample data.
