@@ -40,6 +40,15 @@ module ApplicationHelper
     truncate(text.to_s.squish, length: length)
   end
 
+  def visit_window_label(value)
+    case value
+    when "morning" then "Morning (9–12)"
+    when "afternoon" then "Afternoon (12–5)"
+    when "evening" then "Evening (5–8)"
+    else "Any time"
+    end
+  end
+
   def nav_home_path
     if team_user?
       team_root_path

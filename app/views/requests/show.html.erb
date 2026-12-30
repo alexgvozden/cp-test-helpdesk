@@ -73,6 +73,8 @@
       <dd><%= format_datetime(@request.created_at) %></dd>
       <dt>Waiting since</dt>
       <dd><%= @request.open? ? format_datetime(@request.waiting_since) : "—" %></dd>
+      <dt>Preferred visit</dt>
+      <dd><%= visit_window_label(@request.visit_window) %></dd>
       <% if @request.assignee %>
         <dt>Handled by</dt>
         <dd><%= @request.assignee.name %></dd>

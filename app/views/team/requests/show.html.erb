@@ -126,6 +126,8 @@
         <dd><%= @request.open? ? format_datetime(@request.waiting_since) : "—" %></dd>
         <dt>Answered</dt>
         <dd><%= @request.answered_at ? format_datetime(@request.answered_at) : "—" %></dd>
+        <dt>Preferred visit</dt>
+        <dd><%= visit_window_label(@request.visit_window) %></dd>
         <% if @request.late_at %>
           <dt>Marked late</dt>
           <dd><%= format_datetime(@request.late_at) %></dd>

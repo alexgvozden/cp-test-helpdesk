@@ -37,6 +37,17 @@
       </div>
 
       <div class="field">
+        <%= form.label :visit_window, "Best time for an engineer to visit" %>
+        <%= form.select :visit_window, options_for_select([
+          ["Any time", ""],
+          ["Morning (9–12)", "morning"],
+          ["Afternoon (12–5)", "afternoon"],
+          ["Evening (5–8)", "evening"]
+        ], @request.visit_window) %>
+        <p class="field-hint">Optional — we’ll use this when booking an engineer visit.</p>
+      </div>
+
+      <div class="field">
         <%= form.label :files, "Pictures or PDFs (optional)" %>
         <%= form.file_field :files, multiple: true, accept: "image/png,image/jpeg,image/gif,image/webp,application/pdf", class: "file-input" %>
         <p class="field-hint">Up to 4 files. A picture or PDF, up to 10 MB each.</p>

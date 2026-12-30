@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Preferred visit time on new requests, shown on the customer and team request pages.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added
