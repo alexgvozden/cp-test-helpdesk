@@ -1,0 +1,46 @@
+<% content_for :title, "My requests · Fernway Support" %>
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><%= current_user.company.name %></p>
+    <h1>My requests</h1>
+    <p class="lede">Report a fault with one of your machines and follow our team’s answers here.</p>
+  </div>
+  <%= link_to "New request", new_request_path, class: "button" %>
+</div>
+
+<% if @requests.any? %>
+  <div class="request-list">
+    <% @requests.each do |request| %>
+      <%= link_to request_path(request), class: "request-row" do %>
+        <div class="request-row-main">
+          <div class="request-row-title">
+            <span><%= request.subject %></span>
+            <%= late_badge(request) %>
+            <%= status_badge(request) %>
+          </div>
+          <p class="request-row-meta">
+            <%= request.machine.kind_label %> · <%= request.machine.model %>
+            <span class="dot" aria-hidden="true">·</span>
+            Sent <%= format_day(request.created_at) %>
+            <span class="dot" aria-hidden="true">·</span>
+            <%= pluralize(request.messages.public_only.count, "message") %>
+          </p>
+        </div>
+        <div class="request-row-side">
+          <% if request.assignee %>
+            <span class="muted small">Handled by <%= request.assignee.first_name %></span>
+          <% else %>
+            <span class="muted small">Waiting for the team</span>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <%= render "shared/empty",
+    image: "printer.svg",
+    title: "No requests yet",
+    text: "When a printer or coffee machine isn’t behaving, send us a request with a photo of the problem and we’ll take it from there.",
+    link_path: new_request_path,
+    link_label: "Send a new request" %>
+<% end %>

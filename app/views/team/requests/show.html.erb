@@ -1,0 +1,147 @@
+<% content_for :title, "#{@request.subject} · Fernway team" %>
+<p class="breadcrumbs"><%= link_to "Requests", team_requests_path %> <span aria-hidden="true">/</span> Request #<%= @request.id %></p>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><%= @request.company.name %> · Request #<%= @request.id %></p>
+    <h1><%= @request.subject %></h1>
+    <p class="request-badges"><%= late_badge(@request) %> <%= status_badge(@request) %></p>
+  </div>
+  <%= link_to "Customer page", team_customer_path(@request.company), class: "button button-ghost" %>
+</div>
+
+<div class="two-col">
+  <div class="main-col">
+    <section class="panel">
+      <div class="message message-customer message-first">
+        <div class="message-head">
+          <span class="avatar"><%= @request.user.name.first.upcase %></span>
+          <div>
+            <strong><%= @request.user.name %></strong>
+            <span class="message-time"><%= format_datetime(@request.created_at) %></span>
+          </div>
+        </div>
+        <div class="message-body"><%= simple_format(@request.body) %></div>
+        <%= render "shared/attachments", request: @request %>
+      </div>
+    </section>
+
+    <section class="conversation" aria-label="Conversation">
+      <% @messages.each do |message| %>
+        <% if message.internal? %>
+          <div class="message message-note">
+            <div class="message-head">
+              <span class="avatar avatar-note">!</span>
+              <div>
+                <strong>Internal note · <%= message.user.name %></strong>
+                <span class="message-time"><%= format_datetime(message.created_at) %></span>
+                <span class="note-flag">Not visible to the customer</span>
+              </div>
+            </div>
+            <div class="message-body"><%= simple_format(message.body) %></div>
+          </div>
+        <% else %>
+          <div class="message <%= message.from_team? ? "message-team" : "message-customer" %>">
+            <div class="message-head">
+              <span class="avatar <%= "avatar-team" if message.from_team? %>">
+                <%= message.from_team? ? "F" : message.user.name.first.upcase %>
+              </span>
+              <div>
+                <strong><%= message.from_team? ? "#{message.user.name} · Fernway team" : "#{message.user.name} · #{@request.company.name}" %></strong>
+                <span class="message-time"><%= format_datetime(message.created_at) %></span>
+              </div>
+            </div>
+            <div class="message-body"><%= simple_format(message.body) %></div>
+          </div>
+        <% end %>
+      <% end %>
+    </section>
+
+    <section class="panel" data-controller="reply">
+      <h2>Reply to the customer</h2>
+      <%= form_with model: @reply, url: team_request_messages_path(@request), class: "stack-form" do |form| %>
+        <div class="field">
+          <%= form.label :body, "Message" %>
+          <%= form.text_area :body, rows: 6, required: true, data: { reply_target: "body" }, placeholder: "Write an answer for the customer, or an internal note for the team." %>
+        </div>
+        <label class="checkbox-line">
+          <%= form.check_box :internal, {}, "1", "0" %>
+          <span>Internal note — only the Fernway team can see this, and it will not change the status.</span>
+        </label>
+        <div class="form-actions">
+          <%= form.submit "Send reply", class: "button" %>
+          <span class="muted small">A public reply marks the request as answered.</span>
+        </div>
+      <% end %>
+
+      <div class="saved-answers">
+        <h3>Saved answers</h3>
+        <p class="muted small">Pick one to drop it into the message box, then adjust it for this customer.</p>
+        <ul class="saved-list">
+          <% @saved_answers.each do |answer| %>
+            <li>
+              <div>
+                <strong><%= answer.title %></strong>
+                <span class="muted small"><%= answer.category %></span>
+              </div>
+              <button type="button" class="button button-small button-ghost" data-action="reply#use" data-saved-answer-body="<%= answer.body %>">Use</button>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <aside class="aside-col">
+    <section class="aside-card">
+      <h2>Assign</h2>
+      <%= form_with url: assign_team_request_path(@request), method: :patch, class: "stack-form stack-form-tight" do |form| %>
+        <div class="field">
+          <%= form.label :assignee_id, "Team member" %>
+          <%= form.select :assignee_id, options_for_select([["Unassigned", ""]] + @team_members.map { |u| [u.name, u.id] }, @request.assignee_id) %>
+        </div>
+        <%= form.submit "Save assignment", class: "button button-small" %>
+      <% end %>
+    </section>
+
+    <section class="aside-card">
+      <h2>Status</h2>
+      <%= form_with url: status_team_request_path(@request), method: :patch, class: "stack-form stack-form-tight" do |form| %>
+        <div class="field">
+          <%= form.label :status, "Set status" %>
+          <%= form.select :status, options_for_select(Request::STATUSES.map { |s| [s.humanize, s] }, @request.status) %>
+        </div>
+        <%= form.submit "Update status", class: "button button-small" %>
+      <% end %>
+      <p class="muted small">Customer replies move a request back to open.</p>
+    </section>
+
+    <section class="aside-card">
+      <h2>Customer</h2>
+      <p class="aside-title"><%= link_to @request.company.name, team_customer_path(@request.company) %></p>
+      <dl class="detail-list">
+        <dt>Reported by</dt>
+        <dd><%= @request.user.name %><br><span class="muted small"><%= @request.user.email %></span></dd>
+        <dt>Waiting since</dt>
+        <dd><%= @request.open? ? format_datetime(@request.waiting_since) : "—" %></dd>
+        <dt>Answered</dt>
+        <dd><%= @request.answered_at ? format_datetime(@request.answered_at) : "—" %></dd>
+        <% if @request.late_at %>
+          <dt>Marked late</dt>
+          <dd><%= format_datetime(@request.late_at) %></dd>
+        <% end %>
+      </dl>
+      <% if @request.late? %>
+        <p class="notice notice-warm">Open for more than two working days.</p>
+      <% end %>
+    </section>
+
+    <section class="aside-card">
+      <h2>Machine</h2>
+      <%= machine_type_icon(@request.machine, size: "thumb") %>
+      <p class="aside-title"><%= @request.machine.model %></p>
+      <p class="muted small"><%= @request.machine.kind_label %> · <%= @request.machine.location %></p>
+      <p class="muted small">Serial <%= @request.machine.serial %></p>
+    </section>
+  </aside>
+</div>

@@ -1,0 +1,66 @@
+<% content_for :title, "#{@company.name} · Fernway team" %>
+<p class="breadcrumbs"><%= link_to "Customers", team_customers_path %> <span aria-hidden="true">/</span> <%= @company.name %></p>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Customer</p>
+    <h1><%= @company.name %></h1>
+    <p class="lede">
+      <%= @company.phone.present? ? "Phone #{@company.phone} · " : "" %><%= pluralize(@machines.size, "machine") %> on rent · <%= pluralize(@requests.size, "request") %> in total
+    </p>
+  </div>
+  <%= link_to "All requests", team_requests_path, class: "button button-ghost" %>
+</div>
+
+<section class="panel">
+  <h2>Machines</h2>
+  <div class="machine-grid">
+    <% @machines.each do |machine| %>
+      <div class="machine-card">
+        <%= machine_type_icon(machine, size: "card") %>
+        <div>
+          <strong><%= machine.model %></strong>
+          <p class="muted small"><%= machine.kind_label %> · <%= machine.location %></p>
+          <p class="muted small">Serial <%= machine.serial %></p>
+          <p class="small"><%= pluralize(machine.requests.size, "request") %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>People</h2>
+    <ul class="people-list">
+      <% @users.each do |user| %>
+        <li>
+          <span class="avatar"><%= user.name.first.upcase %></span>
+          <div>
+            <strong><%= user.name %></strong>
+            <span class="muted small"><%= user.email %><%= user.phone.present? ? " · #{user.phone}" : "" %></span>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Recent requests</h2>
+    <% if @requests.any? %>
+      <ul class="mini-list">
+        <% @requests.first(12).each do |request| %>
+          <li>
+            <%= link_to request.subject, team_request_path(request), class: "mini-title" %>
+            <span class="mini-meta">
+              <%= request.machine.kind_label %> · <%= request.user.name %> · <%= format_day(request.created_at) %>
+              · <%= request.status_label %><%= " · late" if request.late? %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="muted">No requests from this company yet.</p>
+    <% end %>
+  </section>
+</div>

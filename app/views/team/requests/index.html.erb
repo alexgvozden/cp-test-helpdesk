@@ -1,0 +1,86 @@
+<% content_for :title, "Requests · Fernway team" %>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Fernway team</p>
+    <h1>Requests</h1>
+    <p class="lede">Filter the queue, or search inside requests and answers.</p>
+  </div>
+  <%= link_to "Overview", team_root_path, class: "button button-ghost" %>
+</div>
+
+<section class="panel filter-panel">
+  <%= form_with url: team_requests_path, method: :get, class: "filter-form", role: "search" do |form| %>
+    <div class="field field-grow">
+      <%= form.label :q, "Search requests and answers" %>
+      <%= form.search_field :q, value: @filters[:q], placeholder: "e.g. paper jam, leak, toner", class: "search-input" %>
+    </div>
+    <div class="field">
+      <%= form.label :status, "Status" %>
+      <%= form.select :status, options_for_select([["Any status", ""]] + Request::STATUSES.map { |s| [s.humanize, s] }, @filters[:status]) %>
+    </div>
+    <div class="field">
+      <%= form.label :assignee, "Person" %>
+      <%= form.select :assignee, options_for_select([["Anyone", ""], ["Unassigned", "unassigned"]] + @team_members.map { |u| [u.name, u.id] }, @filters[:assignee]) %>
+    </div>
+    <div class="field">
+      <%= form.label :machine_type, "Machine type" %>
+      <%= form.select :machine_type, options_for_select([["Any type", ""], ["Printer", "printer"], ["Coffee machine", "coffee_machine"]], @filters[:machine_type]) %>
+    </div>
+    <div class="field">
+      <%= form.label :age, "Age" %>
+      <%= form.select :age, options_for_select([
+        ["Any age", ""],
+        ["Under 1 day", "under_1d"],
+        ["1–2 days", "1_2d"],
+        ["3–7 days", "3_7d"],
+        ["Over 7 days", "over_7d"]
+      ], @filters[:age]) %>
+    </div>
+    <div class="filter-actions">
+      <%= form.submit "Apply", class: "button" %>
+      <% if @filters.values.any?(&:present?) %>
+        <%= link_to "Clear", team_requests_path, class: "button button-ghost" %>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+
+<div class="results-head">
+  <p><strong><%= pluralize(@requests.size, "request") %></strong> found</p>
+  <p class="muted small">Newest first</p>
+</div>
+
+<% if @requests.any? %>
+  <div class="request-list">
+    <% @requests.each do |request| %>
+      <%= link_to team_request_path(request), class: "request-row" do %>
+        <div class="request-row-main">
+          <div class="request-row-title">
+            <span><%= request.subject %></span>
+            <%= late_badge(request) %>
+            <%= status_badge(request) %>
+          </div>
+          <p class="request-row-meta">
+            #<%= request.id %> · <%= request.company.name %> · <%= request.user.name %>
+            <span class="dot" aria-hidden="true">·</span>
+            <%= request.machine.kind_label %>: <%= request.machine.model %>
+            <span class="dot" aria-hidden="true">·</span>
+            <%= short_age(request.created_at) %>
+          </p>
+        </div>
+        <div class="request-row-side">
+          <% if request.assignee %>
+            <span class="muted small"><%= request.assignee.name %></span>
+          <% else %>
+            <span class="muted small">Unassigned</span>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <%= render "shared/empty",
+    image: "printer.svg",
+    title: "No requests match those filters",
+    text: "Try a different status, person or age, or clear the search to see the whole queue." %>
+<% end %>

@@ -1,0 +1,90 @@
+<% content_for :title, "Overview · Fernway team" %>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Fernway team</p>
+    <h1>Today at the desk</h1>
+    <p class="lede">A quick look at what is waiting, what has slipped past two working days, and what we answered today.</p>
+  </div>
+  <%= link_to "All requests", team_requests_path, class: "button" %>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-label">Open requests</span>
+    <strong class="stat-value"><%= @open_count %></strong>
+    <span class="muted small">waiting for an answer from the team</span>
+  </div>
+  <div class="stat-card stat-card-warm">
+    <span class="stat-label">Late</span>
+    <strong class="stat-value"><%= @late_count %></strong>
+    <span class="muted small">open for more than two working days</span>
+  </div>
+  <div class="stat-card stat-card-green">
+    <span class="stat-label">Answered today</span>
+    <strong class="stat-value"><%= @answered_today_count %></strong>
+    <span class="muted small">since midnight</span>
+  </div>
+</div>
+
+<div class="two-col two-col-even">
+  <section class="panel">
+    <div class="section-head-tight">
+      <div>
+        <p class="eyebrow">Open by age</p>
+        <h2>How long requests have been waiting</h2>
+      </div>
+    </div>
+    <ul class="age-list">
+      <% @age_buckets.each do |label, count| %>
+        <li>
+          <span><%= label %></span>
+          <span class="age-bar" aria-hidden="true"><span style="width: <%= @open_count.positive? ? (count.to_f / @open_count * 100).round : 0 %>%"></span></span>
+          <strong><%= count %></strong>
+        </li>
+      <% end %>
+    </ul>
+
+    <h2 class="subhead">Oldest waiting</h2>
+    <% if @oldest_open.any? %>
+      <ul class="mini-list">
+        <% @oldest_open.each do |request| %>
+          <li>
+            <%= link_to request.subject, team_request_path(request), class: "mini-title" %>
+            <span class="mini-meta">
+              <%= request.company.name %> · <%= request.machine.kind_label %>
+              · waiting <%= short_age(request.waiting_since) %>
+              <% if request.late? %> · <span class="text-warm">late</span><% end %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="muted">Nothing is waiting right now.</p>
+    <% end %>
+  </section>
+
+  <section class="panel">
+    <div class="section-head-tight">
+      <div>
+        <p class="eyebrow">Answered today</p>
+        <h2>Replies sent since midnight</h2>
+      </div>
+    </div>
+    <% if @answered_today.any? %>
+      <ul class="mini-list">
+        <% @answered_today.each do |request| %>
+          <li>
+            <%= link_to request.subject, team_request_path(request), class: "mini-title" %>
+            <span class="mini-meta">
+              <%= request.company.name %> · <%= request.machine.kind_label %>
+              · answered <%= format_datetime(request.answered_at) %>
+              <% if request.assignee %> · by <%= request.assignee.first_name %><% end %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="muted">No answers sent yet today. Requests you reply to will show up here.</p>
+    <% end %>
+  </section>
+</div>

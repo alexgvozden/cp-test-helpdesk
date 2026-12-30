@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Fernway Support" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#1f5c4a">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="<%= asset_path("favicon.svg") %>" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <%= link_to nav_home_path, class: "brand" do %>
+          <span class="brand-mark" aria-hidden="true"><%= image_tag "mark.svg", alt: "" %></span>
+          <span class="brand-name">Fernway <span>Support</span></span>
+        <% end %>
+        <nav class="site-nav" aria-label="Main">
+          <%= link_to "Help articles", help_articles_path, class: ("is-current" if controller_name == "help_articles") %>
+          <% if team_user? %>
+            <%= link_to "Overview", team_root_path, class: ("is-current" if controller_path == "team/overview") %>
+            <%= link_to "Requests", team_requests_path, class: ("is-current" if controller_path == "team/requests") %>
+            <%= link_to "Customers", team_customers_path, class: ("is-current" if controller_path == "team/customers") %>
+            <%= link_to "Outbox", team_emails_path, class: ("is-current" if controller_path == "team/emails") %>
+            <span class="who"><%= current_user.name %></span>
+            <%= button_to "Sign out", sign_out_path, method: :delete, class: "link-button" %>
+          <% elsif customer_user? %>
+            <%= link_to "My requests", requests_path, class: ("is-current" if controller_name == "requests") %>
+            <%= link_to "New request", new_request_path, class: "nav-cta" %>
+            <span class="who"><%= current_user.company.name %></span>
+            <%= button_to "Sign out", sign_out_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Sign in", sign_in_path, class: "nav-cta" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <% if notice.present? || alert.present? %>
+      <div class="shell flash-stack">
+        <% if notice.present? %>
+          <div class="flash flash-notice" role="status"><%= notice %></div>
+        <% end %>
+        <% if alert.present? %>
+          <div class="flash flash-alert" role="alert"><%= alert %></div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <main class="shell main">
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>Fernway Office Services · Printers and coffee machines for small teams.</p>
+        <p>Need a hand? <a href="mailto:help@fernway.example">help@fernway.example</a> · 01632 960112</p>
+      </div>
+    </footer>
+  </body>
+</html>

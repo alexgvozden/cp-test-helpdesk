@@ -1,0 +1,40 @@
+<% content_for :title, "#{@article.title} · Fernway Support" %>
+<article class="article-page">
+  <p class="breadcrumbs"><%= link_to "Help articles", help_articles_path %> <span aria-hidden="true">/</span> <%= @article.category %></p>
+  <p class="eyebrow"><%= @article.category %></p>
+  <h1><%= @article.title %></h1>
+  <% if @article.summary.present? %><p class="lede"><%= @article.summary %></p><% end %>
+  <div class="article-body">
+    <%= simple_format(@article.body) %>
+  </div>
+  <div class="article-footer">
+    <p>Still stuck? Sign in and send us a request with a photo of the machine or error message.</p>
+    <% if customer_user? %>
+      <%= link_to "New request", new_request_path, class: "button" %>
+    <% elsif team_user? %>
+      <%= link_to "Back to requests", team_requests_path, class: "button" %>
+    <% else %>
+      <%= link_to "Sign in", sign_in_path, class: "button" %>
+    <% end %>
+  </div>
+</article>
+
+<% if @related.any? %>
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">More in <%= @article.category %></p>
+        <h2>Related articles</h2>
+      </div>
+    </div>
+    <div class="card-grid">
+      <% @related.each do |article| %>
+        <%= link_to help_article_path(article), class: "article-card" do %>
+          <span class="article-category"><%= article.category %></span>
+          <span class="article-title"><%= article.title %></span>
+          <span class="article-summary"><%= article.summary %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

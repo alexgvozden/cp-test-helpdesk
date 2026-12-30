@@ -1,0 +1,10 @@
+<div class="empty-state">
+  <% if local_assigns[:image].present? %>
+    <%= image_tag image, alt: "", class: "empty-illustration" %>
+  <% end %>
+  <h2><%= title %></h2>
+  <p><%= text %></p>
+  <% if local_assigns[:link_path].present? %>
+    <%= link_to link_label, link_path, class: "button" %>
+  <% end %>
+</div>

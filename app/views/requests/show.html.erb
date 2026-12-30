@@ -1,0 +1,85 @@
+<% content_for :title, "#{@request.subject} · Fernway Support" %>
+<p class="breadcrumbs"><%= link_to "My requests", requests_path %> <span aria-hidden="true">/</span> Request #<%= @request.id %></p>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Request #<%= @request.id %></p>
+    <h1><%= @request.subject %></h1>
+    <p class="request-badges"><%= late_badge(@request) %> <%= status_badge(@request) %></p>
+  </div>
+  <% unless @request.open? %>
+    <%= button_to "Reopen request", reopen_request_path(@request), method: :post, class: "button button-ghost" %>
+  <% end %>
+</div>
+
+<div class="two-col">
+  <div class="main-col">
+    <section class="panel">
+      <div class="message message-customer message-first">
+        <div class="message-head">
+          <span class="avatar"><%= @request.user.name.first.upcase %></span>
+          <div>
+            <strong><%= @request.user.name %></strong>
+            <span class="message-time"><%= format_datetime(@request.created_at) %></span>
+          </div>
+        </div>
+        <div class="message-body"><%= simple_format(@request.body) %></div>
+        <%= render "shared/attachments", request: @request %>
+      </div>
+    </section>
+
+    <% if @messages.any? %>
+      <section class="conversation" aria-label="Conversation">
+        <% @messages.each do |message| %>
+          <div class="message <%= message.from_team? ? "message-team" : "message-customer" %>">
+            <div class="message-head">
+              <span class="avatar <%= "avatar-team" if message.from_team? %>">
+                <%= message.from_team? ? "F" : message.user.name.first.upcase %>
+              </span>
+              <div>
+                <strong><%= message.from_team? ? "#{message.user.name} · Fernway team" : message.user.name %></strong>
+                <span class="message-time"><%= format_datetime(message.created_at) %></span>
+              </div>
+            </div>
+            <div class="message-body"><%= simple_format(message.body) %></div>
+          </div>
+        <% end %>
+      </section>
+    <% end %>
+
+    <section class="panel">
+      <h2><%= @request.open? ? "Add a reply" : "Reply to reopen the conversation" %></h2>
+      <%= form_with model: @reply, url: request_messages_path(@request), class: "stack-form" do |form| %>
+        <div class="field">
+          <%= form.label :body, "Your message" %>
+          <%= form.text_area :body, rows: 4, required: true, placeholder: "Add more details or answer the team’s question." %>
+        </div>
+        <%= form.submit "Send reply", class: "button" %>
+      <% end %>
+      <% unless @request.open? %>
+        <p class="field-hint">Sending a reply will move this request back to open so the team sees it again.</p>
+      <% end %>
+    </section>
+  </div>
+
+  <aside class="aside-card">
+    <h2>Machine</h2>
+    <%= machine_type_icon(@request.machine, size: "thumb") %>
+    <p class="aside-title"><%= @request.machine.model %></p>
+    <p class="muted small"><%= @request.machine.kind_label %> · <%= @request.machine.location %></p>
+    <p class="muted small">Serial <%= @request.machine.serial %></p>
+    <dl class="detail-list">
+      <dt>Sent</dt>
+      <dd><%= format_datetime(@request.created_at) %></dd>
+      <dt>Waiting since</dt>
+      <dd><%= @request.open? ? format_datetime(@request.waiting_since) : "—" %></dd>
+      <% if @request.assignee %>
+        <dt>Handled by</dt>
+        <dd><%= @request.assignee.name %></dd>
+      <% end %>
+    </dl>
+    <% if @request.open? && @request.late? %>
+      <p class="notice notice-warm">This request is taking longer than two working days. We’re sorry for the wait and have flagged it for the team.</p>
+    <% end %>
+  </aside>
+</div>

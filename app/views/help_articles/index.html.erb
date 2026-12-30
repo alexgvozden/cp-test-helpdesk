@@ -1,0 +1,75 @@
+<% content_for :title, "Fernway Support · Help articles" %>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Fernway Office Services</p>
+    <h1>Office machines, looked after.</h1>
+    <p class="lede">We rent and maintain printers and coffee machines for small teams. Find a quick fix in the help articles, or sign in to talk to our support desk about your own machine.</p>
+
+    <%= form_with url: help_articles_path, method: :get, class: "search-form", role: "search" do |form| %>
+      <label for="help-search" class="sr-only">Search help articles</label>
+      <div class="search-row">
+        <%= form.search_field :q, value: @query, id: "help-search", placeholder: "Search help, e.g. paper jam, descaling, toner", class: "search-input" %>
+        <%= form.submit "Search", class: "button" %>
+      </div>
+    <% end %>
+
+    <p class="hero-actions">
+      <% if customer_user? %>
+        <%= link_to "My requests", requests_path, class: "button" %>
+        <%= link_to "New request", new_request_path, class: "button button-ghost" %>
+      <% elsif team_user? %>
+        <%= link_to "Team overview", team_root_path, class: "button" %>
+        <%= link_to "All requests", team_requests_path, class: "button button-ghost" %>
+      <% else %>
+        <%= link_to "Sign in to your desk", sign_in_path, class: "button" %>
+        <a class="button button-ghost" href="#help-list">Browse help</a>
+      <% end %>
+    </p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <%= image_tag "office-desk.svg", alt: "" %>
+  </div>
+</section>
+
+<section class="section" id="help-list">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Help articles</p>
+      <h2><%= @query.present? ? "Results for “#{@query}”" : "Fixes and how-tos" %></h2>
+    </div>
+    <% if @categories.any? %>
+      <ul class="chip-list" aria-label="Article categories">
+        <% @categories.each do |category| %>
+          <li><%= link_to category, help_articles_path(q: category), class: "chip" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+
+  <% if @articles.any? %>
+    <div class="card-grid">
+      <% @articles.each do |article| %>
+        <%= link_to help_article_path(article), class: "article-card" do %>
+          <span class="article-category"><%= article.category %></span>
+          <span class="article-title"><%= article.title %></span>
+          <span class="article-summary"><%= article.summary %></span>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "shared/empty",
+      image: "printer.svg",
+      title: "No articles matched that search",
+      text: "Try a simpler word such as “paper jam”, “toner”, “leak” or “descale”. Signed-in customers can also send us a request and we’ll take a look." %>
+  <% end %>
+</section>
+
+<% unless signed_in? %>
+  <section class="callout">
+    <div>
+      <h2>Have a fault you can’t fix here?</h2>
+      <p>Sign in with your work email to report it, attach a picture, and follow the conversation with our team.</p>
+    </div>
+    <%= link_to "Sign in", sign_in_path, class: "button button-light" %>
+  </section>
+<% end %>

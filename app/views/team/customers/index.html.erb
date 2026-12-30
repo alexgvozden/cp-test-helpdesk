@@ -1,0 +1,18 @@
+<% content_for :title, "Customers · Fernway team" %>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Fernway team</p>
+    <h1>Customers</h1>
+    <p class="lede">The companies we look after, with their people, machines and requests.</p>
+  </div>
+</div>
+
+<div class="card-grid">
+  <% @companies.each do |company| %>
+    <%= link_to team_customer_path(company), class: "customer-card" do %>
+      <span class="customer-name"><%= company.name %></span>
+      <span class="muted small"><%= pluralize(company.machines.size, "machine") %> · <%= pluralize(company.users.size, "contact") %></span>
+      <span class="customer-open"><%= pluralize(company.open_requests_count, "open request") %></span>
+    <% end %>
+  <% end %>
+</div>

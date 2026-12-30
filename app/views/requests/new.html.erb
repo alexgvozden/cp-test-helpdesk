@@ -1,0 +1,58 @@
+<% content_for :title, "New request · Fernway Support" %>
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><%= current_user.company.name %></p>
+    <h1>Tell us what’s wrong</h1>
+    <p class="lede">Pick the machine, describe the fault, and add up to four pictures or PDFs if they help.</p>
+  </div>
+  <%= link_to "Back to my requests", requests_path, class: "button button-ghost" %>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <%= form_with model: @request, class: "stack-form" do |form| %>
+      <%= render "shared/errors", record: @request %>
+
+      <% if @machines.any? %>
+        <div class="field">
+          <%= form.label :machine_id, "Which machine?" %>
+          <%= form.select :machine_id, grouped_options_for_select([
+            ["Printers", @machines.select { |m| m.kind == "printer" }.map { |m| [m.label, m.id] }],
+            ["Coffee machines", @machines.select { |m| m.kind == "coffee_machine" }.map { |m| [m.label, m.id] }]
+          ], @request.machine_id), { prompt: "Choose a machine" }, { required: true } %>
+          <p class="field-hint">The machine list comes from your company’s rental agreement.</p>
+        </div>
+      <% else %>
+        <p class="form-errors">Your company has no machines on file yet. Email <a href="mailto:help@fernway.example">help@fernway.example</a> and we’ll add them.</p>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :subject, "Short summary" %>
+        <%= form.text_field :subject, value: @request.subject, maxlength: 140, placeholder: "e.g. Paper jam on tray 2", required: true %>
+      </div>
+
+      <div class="field">
+        <%= form.label :body, "What is happening?" %>
+        <%= form.text_area :body, value: @request.body, rows: 6, placeholder: "What you saw, any error code on the screen, and when it started.", required: true %>
+      </div>
+
+      <div class="field">
+        <%= form.label :files, "Pictures or PDFs (optional)" %>
+        <%= form.file_field :files, multiple: true, accept: "image/png,image/jpeg,image/gif,image/webp,application/pdf", class: "file-input" %>
+        <p class="field-hint">Up to 4 files. A picture or PDF, up to 10 MB each.</p>
+      </div>
+
+      <%= form.submit "Send request", class: "button" %>
+    <% end %>
+  </section>
+
+  <aside class="aside-card">
+    <%= image_tag "office-desk.svg", alt: "", class: "aside-illustration" %>
+    <h2>What happens next</h2>
+    <ul class="tidy-list">
+      <li>Our team aims to answer within two working days.</li>
+      <li>You’ll get a reply in this conversation, and we’ll email you when there’s an answer.</li>
+      <li>If it’s an easy fix, try the <a href="<%= help_articles_path %>">help articles</a> while you wait.</li>
+    </ul>
+  </aside>
+</div>

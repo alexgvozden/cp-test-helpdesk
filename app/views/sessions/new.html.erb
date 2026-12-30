@@ -1,0 +1,25 @@
+<% content_for :title, "Sign in · Fernway Support" %>
+<section class="auth-layout">
+  <div class="auth-card">
+    <p class="eyebrow">Fernway Support</p>
+    <h1>Sign in</h1>
+    <p class="muted">Use your work email and password to see your requests, or the team inbox if you’re on the Fernway team.</p>
+
+    <%= form_with url: sign_in_path, method: :post, class: "stack-form" do |form| %>
+      <div class="field">
+        <%= form.label :email, "Work email" %>
+        <%= form.email_field :email, value: params[:email], autocomplete: "username", required: true, autofocus: true %>
+      </div>
+      <div class="field">
+        <%= form.label :password, "Password" %>
+        <%= form.password_field :password, autocomplete: "current-password", required: true %>
+      </div>
+      <%= form.submit "Sign in", class: "button button-wide" %>
+    <% end %>
+
+    <p class="auth-help">Trouble signing in? Email <a href="mailto:help@fernway.example">help@fernway.example</a> and we’ll help you get back in.</p>
+  </div>
+  <div class="auth-art" aria-hidden="true">
+    <%= image_tag "office-desk.svg", alt: "" %>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+module ApplicationHelper
+  def status_badge(request)
+    tag.span(request.status_label, class: "badge badge-#{request.status}")
+  end
+
+  def late_badge(request)
+    tag.span("Late", class: "badge badge-late") if request.late?
+  end
+
+  def format_day(time)
+    time ? time.in_time_zone.strftime("%-d %b %Y") : ""
+  end
+
+  def format_datetime(time)
+    time ? time.in_time_zone.strftime("%-d %b, %H:%M") : ""
+  end
+
+  def short_age(time)
+    return "" unless time
+    seconds = Time.current - time
+    if seconds < 3600
+      minutes = [ (seconds / 60).floor, 1 ].max
+      "#{minutes}m ago"
+    elsif seconds < 86_400
+      "#{(seconds / 3600).floor}h ago"
+    else
+      "#{(seconds / 86_400).floor}d ago"
+    end
+  end
+
+  def file_size_label(bytes)
+    number_to_human_size(bytes)
+  end
+
+  def machine_type_icon(machine, size: "thumb")
+    image_tag(machine.illustration, alt: "", class: "machine-illustration machine-illustration-#{size}")
+  end
+
+  def saved_answer_preview(text, length: 120)
+    truncate(text.to_s.squish, length: length)
+  end
+
+  def nav_home_path
+    if team_user?
+      team_root_path
+    elsif customer_user?
+      requests_path
+    else
+      root_path
+    end
+  end
+end

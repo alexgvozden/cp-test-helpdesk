@@ -1,0 +1,15 @@
+<% content_for :title, "Page not found · Fernway Support" %>
+<section class="error-page">
+  <%= image_tag "office-desk.svg", alt: "", class: "empty-illustration" %>
+  <p class="eyebrow">404</p>
+  <h1>We couldn’t find that page</h1>
+  <p>The link may be old, or the request may belong to a different account. If you’re looking for one of your requests, start from your request list.</p>
+  <p class="hero-actions">
+    <%= link_to "Go to help articles", root_path, class: "button" %>
+    <% if customer_user? %>
+      <%= link_to "My requests", requests_path, class: "button button-ghost" %>
+    <% elsif team_user? %>
+      <%= link_to "Team overview", team_root_path, class: "button button-ghost" %>
+    <% end %>
+  </p>
+</section>

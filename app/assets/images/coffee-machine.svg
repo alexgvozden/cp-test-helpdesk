@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" role="img" aria-label="Bean-to-cup coffee machine">
+  <rect x="56" y="22" width="148" height="152" rx="18" fill="#2f2a25"/>
+  <rect x="70" y="36" width="120" height="46" rx="8" fill="#fbf7ef"/>
+  <g stroke="#c9bba3" stroke-width="4" stroke-linecap="round">
+    <line x1="86" y1="52" x2="140" y2="52"/>
+    <line x1="86" y1="64" x2="122" y2="64"/>
+  </g>
+  <circle cx="170" cy="56" r="5" fill="#1f5c4a"/>
+  <rect x="86" y="94" width="78" height="34" rx="10" fill="#e9dfce"/>
+  <rect x="96" y="100" width="14" height="10" rx="3" fill="#c4623a"/>
+  <rect x="116" y="100" width="14" height="10" rx="3" fill="#1f5c4a"/>
+  <rect x="136" y="100" width="14" height="10" rx="3" fill="#d6c9b4"/>
+  <rect x="64" y="138" width="132" height="20" rx="8" fill="#e9dfce"/>
+  <path d="M108 140h44l-6 26h-32z" fill="#fbf7ef" stroke="#d6c9b4" stroke-width="3"/>
+  <path d="M152 148h10a8 8 0 0 1 0 16h-12" fill="none" stroke="#d6c9b4" stroke-width="4"/>
+  <g stroke="#c9bba3" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M118 82c4-8-4-12 0-20"/>
+    <path d="M134 82c4-8-4-12 0-20"/>
+    <path d="M150 82c4-8-4-12 0-20"/>
+  </g>
+  <rect x="70" y="174" width="120" height="10" rx="5" fill="#1f5c4a"/>
+</svg>

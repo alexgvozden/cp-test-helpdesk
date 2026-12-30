@@ -1,0 +1,25 @@
+<% if request.files.attached? %>
+  <div class="attachments">
+    <% request.files.includes(:blob).each do |attachment| %>
+      <% blob = attachment.blob %>
+      <% if blob.image? %>
+        <% if blob.metadata["previewed"] %>
+          <a href="<%= request_attachment_path(request, attachment) %>" target="_blank" rel="noopener" class="attachment attachment-image">
+            <img src="<%= preview_request_attachment_path(request, attachment) %>" alt="<%= blob.filename %>" loading="lazy">
+            <span class="attachment-name"><%= blob.filename %></span>
+          </a>
+        <% else %>
+          <%= link_to request_attachment_path(request, attachment), target: "_blank", rel: "noopener", class: "attachment attachment-pending" do %>
+            <span class="attachment-placeholder">Preview is being prepared</span>
+            <span class="attachment-name"><%= blob.filename %></span>
+          <% end %>
+        <% end %>
+      <% else %>
+        <%= link_to request_attachment_path(request, attachment), target: "_blank", rel: "noopener", class: "attachment attachment-file" do %>
+          <span class="file-badge">PDF</span>
+          <span class="attachment-name"><%= blob.filename %> · <%= file_size_label(blob.byte_size) %></span>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

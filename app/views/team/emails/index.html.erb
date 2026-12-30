@@ -1,0 +1,36 @@
+<% content_for :title, "Outbox · Fernway team" %>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Fernway team</p>
+    <h1>Outbox</h1>
+    <p class="lede">Mails recorded when the team answers a request. Nothing leaves the building; customers read their answers on the request page.</p>
+  </div>
+</div>
+
+<% if @emails.any? %>
+  <div class="email-list">
+    <% @emails.each do |email| %>
+      <article class="panel email-card">
+        <header class="email-head">
+          <div>
+            <p class="email-subject"><%= email.subject %></p>
+            <p class="muted small">
+              To <strong><%= email.to %></strong>
+              · <%= format_datetime(email.created_at) %>
+              <% if email.request_id %>
+                · <%= link_to "Request ##{email.request_id}", team_request_path(email.request_id) %>
+              <% end %>
+            </p>
+          </div>
+          <span class="badge badge-answered"><%= email.status %></span>
+        </header>
+        <div class="email-body"><%= simple_format(email.body) %></div>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <%= render "shared/empty",
+    image: "office-desk.svg",
+    title: "No mails recorded yet",
+    text: "When you send a public reply on a request, the mail to the customer is recorded here." %>
+<% end %>
