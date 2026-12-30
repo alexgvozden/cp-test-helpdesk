@@ -50,6 +50,9 @@ RUN printf '#!/bin/sh\nexec bundle exec ruby /app/bin/worker "$@"\n' > /app/work
 
 USER 1000:1000
 
+# The pages' styles and scripts; it needs no real key and no database.
+RUN SECRET_KEY=build SECRET_KEY_BASE_DUMMY=1 DATABASE_URL=postgres://none@localhost/none bundle exec rails assets:precompile
+
 EXPOSE 8080
 
 ENTRYPOINT ["/app/bin/docker-entrypoint"]
