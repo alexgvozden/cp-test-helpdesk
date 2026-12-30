@@ -33,7 +33,7 @@ module ApplicationHelper
   end
 
   def machine_type_icon(machine, size: "thumb")
-    image_tag(machine.illustration, alt: "", class: "machine-illustration machine-illustration-#{size}")
+    image_tag("/illustrations/#{machine.illustration}", alt: "", class: "machine-illustration machine-illustration-#{size}")
   end
 
   def saved_answer_preview(text, length: 120)

@@ -250,6 +250,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); out
 .page-head h1 { margin-bottom: .25em; }
 .page-head .lede { margin: 0; }
 .page-head form { margin: 0; }
+.head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .two-col { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 22px; align-items: start; }
 .two-col-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .main-col, .aside-col { display: grid; gap: 18px; }
