@@ -49,6 +49,20 @@ module ApplicationHelper
     end
   end
 
+  def similar_open_badge(request)
+    count = similar_open_count(request)
+    tag.span("#{count} similar open", class: "badge badge-similar") if count.positive?
+  end
+
+  def similar_open_count(request)
+    keywords = request.subject.to_s.downcase.scan(/[a-z]{5,}/)
+    return 0 if keywords.empty?
+
+    Request.open.where.not(id: request.id).count do |other|
+      keywords.any? { |keyword| other.messages.where("body ILIKE ?", "%#{keyword}%").exists? }
+    end
+  end
+
   def nav_home_path
     if team_user?
       team_root_path

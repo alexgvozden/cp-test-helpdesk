@@ -272,6 +272,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); out
 .badge-answered { background: var(--green-soft); color: #175442; }
 .badge-closed { background: #ece8e1; color: #5a554e; }
 .badge-late { background: var(--terracotta-soft); color: #93401c; }
+.badge-similar { background: #e6eef5; color: #2f5878; }
 
 /* Request lists */
 .request-list { display: grid; gap: 10px; }
