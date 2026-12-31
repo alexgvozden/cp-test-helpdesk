@@ -10,6 +10,10 @@
 - Copy summary button on the team request page.
 - Machine and empty-state illustrations moved to `public/illustrations`, with a refreshed printer drawing.
 
+### Fixed
+
+- Customer pages no longer error when a recent request has no one assigned yet.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added

@@ -150,6 +150,25 @@ class TeamWorkflowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Answered today 1"
   end
 
+  test "customer page lists recent requests with and without an assignee" do
+    create_request(
+      company: @company, machine: @printer, user: @customer,
+      subject: "Assigned jam", assignee: @sam
+    )
+    create_request(
+      company: @company, machine: @printer, user: @customer,
+      subject: "Unassigned jam"
+    )
+
+    sign_in_as @sam
+    get team_customer_path(@company)
+    assert_response :success
+    assert_includes response.body, "Assigned jam"
+    assert_includes response.body, "handled by Sam Okafor"
+    assert_includes response.body, "Unassigned jam"
+    assert_includes response.body, "Unassigned"
+  end
+
   test "requests list puts the oldest waiting request first" do
     create_request(
       company: @company, machine: @printer, user: @customer,

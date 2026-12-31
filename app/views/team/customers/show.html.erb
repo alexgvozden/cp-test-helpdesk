@@ -55,7 +55,7 @@
             <span class="mini-meta">
               <%= request.machine.kind_label %> · <%= request.user.name %> · <%= format_day(request.created_at) %>
               · <%= request.status_label %><%= " · late" if request.late? %>
-              · handled by <%= request.assignee.name %>
+              · <%= request.assignee ? "handled by #{request.assignee.name}" : "Unassigned" %>
             </span>
           </li>
         <% end %>
