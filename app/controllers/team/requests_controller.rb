@@ -32,7 +32,7 @@ class Team::RequestsController < Team::BaseController
       scope = scope.search(@filters[:q])
     end
 
-    @requests = scope.newest_first
+    @requests = scope.oldest_waiting_first
     @team_members = User.team.order(:name)
   end
 

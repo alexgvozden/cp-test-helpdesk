@@ -47,7 +47,7 @@
 
 <div class="results-head">
   <p><strong><%= pluralize(@requests.size, "request") %></strong> found</p>
-  <p class="muted small">Newest first</p>
+  <p class="muted small">Oldest waiting first</p>
 </div>
 
 <% if @requests.any? %>

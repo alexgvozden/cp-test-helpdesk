@@ -27,7 +27,7 @@ class Request < ApplicationRecord
   scope :closed, -> { where(status: "closed") }
   scope :late, -> { where.not(late_at: nil).where(status: "open") }
   scope :newest_first, -> { order(created_at: :desc, id: :desc) }
-  scope :oldest_waiting_first, -> { order(Arel.sql("COALESCE(awaiting_since, created_at) ASC"), :id) }
+  scope :oldest_waiting_first, -> { order(Arel.sql("COALESCE(requests.awaiting_since, requests.created_at) ASC"), :id) }
 
   def self.search(query)
     tsquery = prefix_tsquery(query)
