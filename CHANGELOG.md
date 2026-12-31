@@ -12,6 +12,7 @@
 
 ### Fixed
 
+- Copy summary on requests with no assignee now copies the details and shows confirmation.
 - Customer pages no longer error when a recent request has no one assigned yet.
 
 ## [0.1.0] - 2026-12-31
