@@ -57,6 +57,7 @@
         <div class="request-row-main">
           <div class="request-row-title">
             <span><%= request.subject %></span>
+            <%= similar_open_badge(request) %>
             <%= late_badge(request) %>
             <%= status_badge(request) %>
           </div>

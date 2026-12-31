@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- Preferred visit time on new requests, shown on the customer and team request pages.
+- Similar open requests badge on the team request queue.
+- Assignee names on the customer page's recent requests list.
+- Copy summary button on the team request page.
+- Machine and empty-state illustrations moved to `public/illustrations`, with a refreshed printer drawing.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added

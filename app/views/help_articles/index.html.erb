@@ -27,7 +27,7 @@
     </p>
   </div>
   <div class="hero-art" aria-hidden="true">
-    <%= image_tag "office-desk.svg", alt: "" %>
+    <%= image_tag "/illustrations/office-desk.svg", alt: "" %>
   </div>
 </section>
 
@@ -58,7 +58,7 @@
     </div>
   <% else %>
     <%= render "shared/empty",
-      image: "printer.svg",
+      image: "printer-desk.svg",
       title: "No articles matched that search",
       text: "Try a simpler word such as “paper jam”, “toner”, “leak” or “descale”. Signed-in customers can also send us a request and we’ll take a look." %>
   <% end %>

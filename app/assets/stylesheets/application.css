@@ -250,6 +250,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); out
 .page-head h1 { margin-bottom: .25em; }
 .page-head .lede { margin: 0; }
 .page-head form { margin: 0; }
+.head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .two-col { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 22px; align-items: start; }
 .two-col-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .main-col, .aside-col { display: grid; gap: 18px; }
@@ -272,6 +273,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); out
 .badge-answered { background: var(--green-soft); color: #175442; }
 .badge-closed { background: #ece8e1; color: #5a554e; }
 .badge-late { background: var(--terracotta-soft); color: #93401c; }
+.badge-similar { background: #e6eef5; color: #2f5878; }
 
 /* Request lists */
 .request-list { display: grid; gap: 10px; }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_31_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_000004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -112,6 +112,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_000003) do
     t.datetime "late_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "visit_window"
     t.index "to_tsvector('english'::regconfig, (((COALESCE(subject, ''::character varying))::text || ' '::text) || COALESCE(body, ''::text)))", name: "index_requests_on_search", using: :gin
     t.index ["assignee_id"], name: "index_requests_on_assignee_id"
     t.index ["company_id"], name: "index_requests_on_company_id"

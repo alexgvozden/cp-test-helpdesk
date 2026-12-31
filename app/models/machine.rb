@@ -20,6 +20,6 @@ class Machine < ApplicationRecord
   end
 
   def illustration
-    kind == "coffee_machine" ? "coffee-machine.svg" : "printer.svg"
+    kind == "coffee_machine" ? "coffee-machine.svg" : "printer-desk.svg"
   end
 end

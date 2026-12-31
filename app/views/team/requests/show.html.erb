@@ -1,13 +1,21 @@
 <% content_for :title, "#{@request.subject} · Fernway team" %>
 <p class="breadcrumbs"><%= link_to "Requests", team_requests_path %> <span aria-hidden="true">/</span> Request #<%= @request.id %></p>
 
-<div class="page-head">
+<div class="page-head"
+  data-controller="summary"
+  data-summary-subject="<%= @request.subject %>"
+  data-summary-company="<%= @request.company.name %>"
+  data-summary-machine="<%= @request.machine.model %>"
+  <% if @request.assignee %>data-summary-assignee="<%= @request.assignee.name %>"<% end %>>
   <div>
     <p class="eyebrow"><%= @request.company.name %> · Request #<%= @request.id %></p>
     <h1><%= @request.subject %></h1>
     <p class="request-badges"><%= late_badge(@request) %> <%= status_badge(@request) %></p>
   </div>
-  <%= link_to "Customer page", team_customer_path(@request.company), class: "button button-ghost" %>
+  <div class="head-actions">
+    <button type="button" class="button button-ghost" data-action="summary#copy">Copy summary</button>
+    <%= link_to "Customer page", team_customer_path(@request.company), class: "button button-ghost" %>
+  </div>
 </div>
 
 <div class="two-col">
@@ -126,6 +134,8 @@
         <dd><%= @request.open? ? format_datetime(@request.waiting_since) : "—" %></dd>
         <dt>Answered</dt>
         <dd><%= @request.answered_at ? format_datetime(@request.answered_at) : "—" %></dd>
+        <dt>Preferred visit</dt>
+        <dd><%= visit_window_label(@request.visit_window) %></dd>
         <% if @request.late_at %>
           <dt>Marked late</dt>
           <dd><%= format_datetime(@request.late_at) %></dd>
