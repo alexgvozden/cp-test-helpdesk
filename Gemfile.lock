@@ -84,6 +84,7 @@ GEM
     builder (3.3.0)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
+    continuous-product (0.1.0)
     crass (1.0.10)
     date (3.7.1)
     debug (1.13.3)
@@ -291,6 +292,7 @@ PLATFORMS
 DEPENDENCIES
   bcrypt (~> 3.1.7)
   bootsnap
+  continuous-product (~> 0.1)
   debug
   image_processing (~> 1.2)
   importmap-rails
