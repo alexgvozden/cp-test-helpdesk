@@ -5,7 +5,7 @@ export default class extends Controller {
     event.preventDefault()
     const button = event.currentTarget
     const data = this.element.dataset
-    const assignee = data.summaryAssignee.trim()
+    const assignee = (data.summaryAssignee || "").trim() || "Unassigned"
     const lines = [
       `Request: ${data.summarySubject}`,
       `Customer: ${data.summaryCompany}`,
