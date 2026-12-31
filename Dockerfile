@@ -23,6 +23,7 @@ ENV RAILS_ENV=production \
     BUNDLE_WITHOUT="development:test" \
     PORT=8080 \
     RELEASE=${RELEASE} \
+    CP_RELEASE=${RELEASE} \
     STORAGE_ROOT=/data/storage \
     BOOTSNAP_CACHE_DIR=/tmp/bootsnap \
     MALLOC_ARENA_MAX=2 \
